@@ -77,6 +77,38 @@ def change_color_winner(winner, vector):
         draw_o(x_o2, y_o2, green)
         draw_o(x_o3, y_o3, green)
 
+def blank(x, y):
+    match x, y:
+        case 0,0:
+            pg.draw.rect(screen, black, (10, 10, 180, 180))
+        
+        case 0,1:
+            pg.draw.rect(screen, black, (210, 10, 180, 180))
+        
+        case 0,2:
+            pg.draw.rect(screen, black, (410, 10, 180, 180))
+            
+        case 1,0:
+            pg.draw.rect(screen, black, (10, 210, 180, 180))
+        
+        case 1,1:
+            pg.draw.rect(screen, black, (210, 210, 180, 180))
+            
+        case 1,2:
+            pg.draw.rect(screen, black, (410, 210, 180, 180))
+        
+        case 2,0:
+            pg.draw.rect(screen, black, (10, 410, 180, 180))
+
+        case 2,1:
+            pg.draw.rect(screen, black, (210, 410, 180, 180))
+        
+        case 2,2:
+            pg.draw.rect(screen, black, (410, 410, 180, 180))
+    pg.display.flip()
+    pg.display.update()
+
+
 def main():
     draw_board()
     turn = 1
@@ -106,17 +138,32 @@ def main():
                             draw_o(col, row, blue)
                             turn = 1
                         winner = check_winner()
+                    
+                    elif posiciones[row][col] != 0:
+                        posiciones[row][col] = turn
 
-                        if winner != 0:
-                            print(f"Player {winner} wins!")
-                            text_surface = font.render(f"Player {winner} wins!", True, yellow)
-                            text_surface2 = font2.render("Click to quit", True, yellow)
-                            text_rect = text_surface.get_rect(center=(600//2, 600//2))
-                            text_rect2 = text_surface2.get_rect(center=(600//2, 700//2))
-                            screen.blit(text_surface, text_rect)
-                            screen.blit(text_surface2, text_rect2)
-                            change_color_winner(winner, pos_mouse)
-                            ##pg.display.flip()
+                        print(row, col)
+                        blank(row, col)
+
+                        if turn == 1:
+                            
+                            draw_x(col, row, red)
+                            turn = 2
+                        else:
+                            draw_o(col, row, blue)
+                            turn = 1
+                        winner = check_winner()
+
+                    if winner != 0:
+                        print(f"Player {winner} wins!")
+                        text_surface = font.render(f"Player {winner} wins!", True, yellow)
+                        text_surface2 = font2.render("Click to quit", True, yellow)
+                        text_rect = text_surface.get_rect(center=(600//2, 600//2))
+                        text_rect2 = text_surface2.get_rect(center=(600//2, 700//2))
+                        screen.blit(text_surface, text_rect)
+                        screen.blit(text_surface2, text_rect2)
+                        change_color_winner(winner, pos_mouse)
+                        ##pg.display.flip()
                         
         clock.tick(30)
     pg.quit()
